@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Duy Data 2.1 - Product Analyst Persona | MoMo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --momo-pink: #AE2070;
+      --momo-pink-light: #D4317F;
+      --momo-pink-pale: #F5E6EE;
+      --momo-dark: #1A0A12;
+      --momo-deep: #2D1020;
+      --momo-card: #ffffff;
+      --momo-gray: #F7F3F5;
+      --momo-text: #1A0A12;
+      --momo-muted: #8B6070;
+      --momo-accent: #FF6B9D;
+      --momo-green: #1DB87A;
+      --radius: 24px;
+      --radius-sm: 14px;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Be Vietnam Pro', sans-serif; background: var(--momo-gray); color: var(--momo-text); overflow-x: hidden; }
+
+    /* ── HERO ── */
+    .hero {
+      background: var(--momo-dark);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding: 60px 24px;
+    }
+
+    .hero-bg-circles span {
+      position: absolute; border-radius: 50%; opacity: 0.08; background: var(--momo-pink);
+      animation: float 8s ease-in-out infinite;
+    }
+    .hero-bg-circles span:nth-child(1) { width: 500px; height: 500px; top: -120px; right: -100px; }
+    .hero-bg-circles span:nth-child(2) { width: 300px; height: 300px; bottom: -60px; left: -80px; animation-delay: 2s; }
+
+    @keyframes float { 0%, 100% { transform: translateY(0px) scale(1); } 50% { transform: translateY(-30px) scale(1.05); } }
+
+    .momo-logo-badge {
+      display: flex; align-items: center; gap: 10px; background: rgba(174,32,112,0.15);
+      border: 1px solid rgba(174,32,112,0.3); border-radius: 100px; padding: 8px 20px; margin-bottom: 30px;
+    }
+    .momo-logo-badge .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--momo-pink); animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+    .momo-logo-badge span { color: var(--momo-pink-light); font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
+
+    /* --- PHẦN AVATAR ĐÃ ĐƯỢC CẢI THIỆN --- */
+    .hero-avatar-wrap { 
+      position: relative; 
+      margin-bottom: 32px; 
+      z-index: 2;
+    }
+    .hero-avatar {
+      width: 180px; 
+      height: 180px; 
+      border-radius: 50%; /* Chuyển sang hình tròn chuyên nghiệp */
+      background: linear-gradient(135deg, var(--momo-pink), var(--momo-accent));
+      display: flex; 
+      align-items: center; 
+      justify-content: center; 
+      overflow: hidden; 
+      box-shadow: 0 10px 40px rgba(174,32,112,0.5);
+      border: 4px solid #fff; /* Viền trắng sang trọng */
+    }
+    .hero-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover; /* Đảm bảo ảnh không bị méo */
+    }
+
+    .hero-archetype { font-size: 12px; font-weight: 800; letter-spacing: 4px; color: var(--momo-muted); text-transform: uppercase; margin-bottom: 12px; }
+    .hero-name { font-size: clamp(48px, 8vw, 85px); font-weight: 900; color: #fff; line-height: 1; text-align: center; }
+    .hero-name em { font-style: normal; background: linear-gradient(90deg, var(--momo-pink-light), var(--momo-accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero-role { margin-top: 15px; font-size: 20px; font-weight: 400; color: rgba(255,255,255,0.5); }
+    
+    .hero-quote {
+      max-width: 600px; text-align: center; margin-top: 40px; font-size: 16px; line-height: 1.8; color: rgba(255,255,255,0.8);
+      font-style: italic; padding: 24px; background: rgba(255,255,255,0.05); border-left: 4px solid var(--momo-pink);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    }
+
+    .hero-stats { display: flex; gap: 40px; margin-top: 50px; }
+    .stat { text-align: center; }
+    .stat-value { font-size: 32px; font-weight: 900; color: #fff; }
+    .stat-label { font-size: 11px; color: var(--momo-pink-light); font-weight: 700; letter-spacing: 2px; text-transform: uppercase; margin-top: 4px; }
+
+    /* ── SECTIONS ── */
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+    .section { padding: 100px 0; }
+    .section-label {
+      display: inline-flex; align-items: center; gap: 8px; background: var(--momo-pink-pale);
+      border: 1px solid rgba(174,32,112,0.2); border-radius: 100px; padding: 6px 16px;
+      font-size: 11px; font-weight: 700; letter-spacing: 2px; color: var(--momo-pink); text-transform: uppercase; margin-bottom: 24px;
+    }
+    .section-title { font-size: 42px; font-weight: 900; color: var(--momo-dark); margin-bottom: 12px; }
+    .section-subtitle { font-size: 16px; color: var(--momo-muted); max-width: 600px; margin-bottom: 50px; line-height: 1.6; }
+
+    /* ── CARDS ── */
+    .card { background: var(--momo-card); border-radius: var(--radius); padding: 35px; box-shadow: 0 4px 25px rgba(0,0,0,0.05); border: 1px solid rgba(174,32,112,0.08); transition: transform 0.3s ease; }
+    .card:hover { transform: translateY(-5px); box-shadow: 0 15px 45px rgba(174,32,112,0.1); }
+
+    /* ── P2: DEMOGRAPHICS ── */
+    .demo-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-bottom: 24px; }
+    .demo-box { background: #fff; border-radius: var(--radius-sm); padding: 25px; border: 1px solid rgba(0,0,0,0.05); display: flex; gap: 15px; }
+    .demo-icon { font-size: 30px; }
+    .demo-content .label { font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--momo-muted); letter-spacing: 1px; }
+    .demo-content .val { font-size: 16px; font-weight: 700; color: var(--momo-dark); margin-top: 5px; }
+    .demo-content .highlight { color: var(--momo-pink); }
+
+    /* ── P4: WHY FINTECH (FEATURED) ── */
+    .story-section { background: var(--momo-dark); color: #fff; padding: 80px 0; border-radius: 40px; margin: 40px 0; position: relative; overflow: hidden; }
+    .story-container { position: relative; z-index: 2; padding: 0 60px; }
+    .story-tag { color: var(--momo-pink-light); font-weight: 800; font-size: 12px; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 20px; display: block; }
+    .story-title { font-size: 32px; font-weight: 800; margin-bottom: 25px; line-height: 1.3; }
+    .story-content { font-size: 17px; line-height: 1.9; color: rgba(255,255,255,0.7); font-weight: 300; }
+    .story-content strong { color: #fff; font-weight: 600; }
+
+    /* ── P6: BEHAVIORAL CORE VALUES ── */
+    .values-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 24px; }
+    .value-card { background: #fff; border-radius: var(--radius-sm); padding: 30px; border-left: 5px solid var(--momo-pink); transition: 0.3s; height: 100%; box-shadow: 0 2px 15px rgba(0,0,0,0.03); }
+    .value-card:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(174,32,112,0.1); }
+    .v-title { font-size: 16px; font-weight: 800; color: var(--momo-pink); text-transform: uppercase; margin-bottom: 12px; display: flex; align-items: center; gap: 12px; }
+    .v-definition { font-size: 14px; font-style: italic; color: var(--momo-muted); margin-bottom: 15px; line-height: 1.5; padding-bottom: 10px; border-bottom: 1px dashed rgba(0,0,0,0.1); }
+    .v-behavior-label { font-size: 11px; font-weight: 800; text-transform: uppercase; color: var(--momo-pink-light); letter-spacing: 1px; margin-bottom: 8px; display: block; }
+    .v-behavior { font-size: 14px; line-height: 1.6; color: var(--momo-text); }
+    .v-behavior ul { list-style: none; }
+    .v-behavior li { position: relative; padding-left: 18px; margin-bottom: 8px; }
+    .v-behavior li::before { content: "→"; position: absolute; left: 0; color: var(--momo-pink); font-weight: bold; }
+
+    /* ── CONSISTENCY CHECK TABLE ── */
+    .check-wrap { background: var(--momo-dark); padding: 80px 0; }
+    .check-table { width: 100%; border-collapse: collapse; border-radius: 20px; overflow: hidden; }
+    .check-table th { background: rgba(174,32,112,0.2); color: var(--momo-pink-light); padding: 20px; text-align: left; font-size: 12px; text-transform: uppercase; }
+    .check-table td { padding: 20px; background: rgba(255,255,255,0.03); color: rgba(255,255,255,0.7); border-bottom: 1px solid rgba(255,255,255,0.05); font-size: 14px; }
+    .match-badge { background: rgba(29, 184, 122, 0.2); color: #1DB87A; padding: 4px 12px; border-radius: 100px; font-weight: 700; font-size: 12px; }
+
+    /* ── UTILS ── */
+    .reveal { opacity: 0; transform: translateY(30px); transition: 0.8s ease-out; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    
+    @media (max-width: 768px) {
+      .demo-grid, .values-grid { grid-template-columns: 1fr; }
+      .story-container { padding: 0 30px; }
+      .hero-name { font-size: 50px; }
+    }
+  </style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-bg-circles"><span></span><span></span></div>
+  <div class="momo-logo-badge">
+    <span class="dot"></span>
+    
+  </div>
+  
+  <div class="hero-avatar-wrap">
+    <div class="hero-avatar">
+      <img src="https://aventis.edu.sg/wp-content/uploads/2022/07/why-are-data-analysts-in-demand-and-how-to-be-one.jpg" alt="Avatar LinkedIn Duy Data">
+    </div>
+  </div>
+
+  <p class="hero-archetype">Persona - Product Analyst Fresher</p>
+  <h1 class="hero-name">Duy <em>Data</em></h1>
+  <p class="hero-role">"Biến dữ liệu thô thành ngôn ngữ sản phẩm"</p>
+
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-value">3.65</div><div class="stat-label">GPA</div></div>
+    <div class="stat"><div class="stat-value">6.5</div><div class="stat-label">IELTS</div></div>
+    <div class="stat"><div class="stat-value">MoMo</div><div class="stat-label">Target</div></div>
+  </div>
+</section>
+
+<section class="section container">
+  <div class="reveal">
+    <div class="section-label">Section 02</div>
+    <h2 class="section-title">Nhân khẩu học & Nền tảng</h2>
+    <p class="section-subtitle">Tốt nghiệp xuất sắc ngành BIS với tư duy dữ liệu thực chiến.</p>
+  </div>
+
+  <div class="demo-grid">
+    <div class="demo-box reveal">
+      <div class="demo-icon">🎓</div>
+      <div class="demo-content">
+        <p class="label">Học vấn</p>
+        <p class="val">BIS - <span class="highlight">UEH / Bách Khoa</span></p>
+        <p style="font-size: 13px; color: var(--momo-muted);">GPA: 3.65/4.0 (Xuất sắc)</p>
+      </div>
+    </div>
+    <div class="demo-box reveal">
+      <div class="demo-icon">🌍</div>
+      <div class="demo-content">
+        <p class="label">Ngoại ngữ</p>
+        <p class="val">IELTS <span class="highlight">6.5</span></p>
+        <p style="font-size: 12px; color: var(--momo-muted);">Reader: TechCrunch, HBR, Momentum Works</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card reveal">
+    <h4 style="margin-bottom: 20px; color: var(--momo-pink);">Kinh nghiệm thực tế</h4>
+    <ul style="list-style: none;">
+      <li style="margin-bottom: 15px; display: flex; gap: 15px;">
+        <span style="color: var(--momo-pink); font-weight: bold;">✓</span>
+        <p><strong>Internship:</strong> 3 tháng tại Startup Tech ở vị trí Data Analyst (Exposure với dữ liệu thật).</p>
+      </li>
+      <li style="margin-bottom: 15px; display: flex; gap: 15px;">
+        <span style="color: var(--momo-pink); font-weight: bold;">✓</span>
+        <p><strong>Personal Project:</strong> Dashboard phân tích hành vi CLB trường (Google Sheets + Looker Studio).</p>
+      </li>
+      <li style="display: flex; gap: 15px;">
+        <span style="color: var(--momo-pink); font-weight: bold;">✓</span>
+        <p><strong>Competition:</strong> Từng tham gia Business Case Competition, quen với việc trình bày bằng số liệu.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<div class="container">
+  <section class="story-section reveal">
+    <div class="story-container">
+      <span class="story-tag">Động lực gốc</span>
+      <h2 class="story-title">Tại sao lại là Fintech?</h2>
+      <div class="story-content">
+        <p>
+          Duy lớn lên chứng kiến bố mẹ mất nhiều giờ xếp hàng tại ngân hàng cho những giao dịch đơn giản, hoặc phải vay qua kênh không chính thức vì rào cản hệ thống. Với Duy, <strong>Fintech không phải là buzzword</strong> - đó là hạ tầng có thể trao lại quyền kiểm soát tài chính cho những người bị hệ thống bỏ lại phía sau. 
+        </p>
+        <br>
+        <p>
+          Tại MoMo, mục tiêu <strong>"bình dân hóa tài chính"</strong> chính là nơi Duy tin rằng công việc của mình có thể tạo ra tác động thực sự - không phải ở cấp độ tính năng, mà ở cấp độ cuộc sống con người.
+        </p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<section class="section container">
+  <div class="grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px;">
+    <div class="reveal">
+      <div class="section-label">Section 03</div>
+      <h3 class="section-title" style="font-size: 28px;">Thói quen & Hành vi</h3>
+      <div class="card" style="margin-top: 20px;">
+        <p style="margin-bottom: 15px;">🛠 <strong>Tool:</strong> Luyện Kaggle cuối tuần để quen tay với SQL; Tự build dashboard chi tiêu cá nhân.</p>
+        <p style="margin-bottom: 15px;">📱 <strong>Fintech Habit:</strong> Cài 5+ App (MoMo, ZaloPay, Cake...) để mổ xẻ luồng onboarding & gamification.</p>
+        <p>🌐 <strong>Community:</strong> Thành viên tích cực của ProductVietnam & Vietnam Fintech Community.</p>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="section-label">Section 05</div>
+      <h3 class="section-title" style="font-size: 28px;">Nỗi đau & Rào cản</h3>
+      <div class="card" style="margin-top: 20px; border-color: #ffcccc;">
+        <p style="margin-bottom: 15px;">🔴 <strong></strong> Sợ bị mắc kẹt trong vòng lặp làm báo cáo thay vì tham gia chiến lược.</p>
+        <p style="margin-bottom: 15px;">🔴 <strong>Dirty Data:</strong> Lo lắng về pipeline dữ liệu triệu bản ghi khi kỹ năng Python chưa đủ sâu.</p>
+        <p>🔴 <strong>Challenge Seniors:</strong> Biết mình đúng về số liệu nhưng chưa tự tin phản biện cấp trên một cách thuyết phục.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section container" style="background: #fff; border-radius: 40px; padding: 80px 40px;">
+  <div class="reveal">
+    <div class="section-label">Section 06</div>
+    <h2 class="section-title">Văn hóa & Hành vi</h2>
+    <p class="section-subtitle" style="margin-bottom: 30px;">Tại MoMo, người dùng là trung tâm cho mọi sự phát triển. Ý tưởng sáng tạo và đột phá luôn được ủng hộ để phát huy hết tiềm năng.</p>
+  </div>
+
+  <div class="values-grid">
+    <div class="value-card reveal">
+      <p class="v-title"><i class="fas fa-users"></i> Lấy khách hàng làm trung tâm</p>
+      <p class="v-definition">Luôn lắng nghe, đồng cảm và chủ động giải quyết nhu cầu của khách hàng trên mức tiêu chuẩn.</p>
+      
+    </div>
+
+    <div class="value-card reveal">
+      <p class="v-title"><i class="fas fa-lightbulb"></i> Đổi mới sáng tạo</p>
+      <p class="v-definition">Tư duy vượt khỏi khuôn khổ, dám thay đổi và chào đón những ý tưởng mới.</p>
+     
+    </div>
+
+    <div class="value-card reveal">
+      <p class="v-title"><i class="fas fa-handshake"></i> Tinh thần đồng đội</p>
+      <p class="v-definition">Tất cả vì một mục tiêu chung. Luôn chia sẻ, lắng nghe và hỗ trợ lẫn nhau.</p>
+     
+    </div>
+
+    <div class="value-card reveal">
+      <p class="v-title"><i class="fas fa-check-circle"></i> Thực thi xuất sắc</p>
+      <p class="v-definition">Liên tục cải tiến, cam kết kết quả và chịu trách nhiệm đến cùng.</p>
+      
+    </div>
+
+    <div class="value-card reveal">
+      <p class="v-title"><i class="fas fa-graduation-cap"></i> Không ngừng học hỏi</p>
+      <p class="v-definition">Dũng cảm đối mặt thử thách, học hỏi từ sai lầm và luôn sẵn sàng tiếp thu cái mới.</p>
+      
+    </div>
+  </div>
+</section>
+
+<section class="check-wrap">
+  <div class="container">
+    <div class="reveal">
+      <h2 class="section-title" style="color: #fff; margin-bottom: 40px;">Consistency Check</h2>
+      <table class="check-table">
+        <thead>
+          <tr>
+            <th>Tiêu chí</th>
+            <th>JD Yêu cầu</th>
+            <th>Persona Đáp ứng</th>
+            <th>Kết quả</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Học vấn</td>
+            <td>GPA > 3.5, Ngành BIS/Kinh tế</td>
+            <td>GPA 3.65, Ngành BIS (UEH)</td>
+            <td><span class="match-badge">Match</span></td>
+          </tr>
+          <tr>
+            <td>Tiếng Anh</td>
+            <td>Đọc hiểu tài liệu Fintech</td>
+            <td>IELTS 6.5, Reader của HBR/TechCrunch</td>
+            <td><span class="match-badge">Match</span></td>
+          </tr>
+          <tr>
+            <td>Kỹ thuật</td>
+            <td>Excel, SQL cơ bản, Agile</td>
+            <td>Luyện Kaggle, SQL Expert, Internship</td>
+            <td><span class="match-badge">Match</span></td>
+          </tr>
+          <tr>
+            <td>Văn hóa</td>
+            <td>MoMo 5 Core Values</td>
+            <td>Mapped đầy đủ qua hành vi tại Section 06</td>
+            <td><span class="match-badge">Match</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<footer style="background: var(--momo-dark); padding: 40px; text-align: center; border-top: 1px solid rgba(255,255,255,0.1);">
+  <p style="color: rgba(255,255,255,0.3); font-size: 12px; letter-spacing: 2px;">PRODUCT ANALYST PERSONA • DUY DATA 2.1 • MOMO FINTECH</p>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add('visible');
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
